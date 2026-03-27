@@ -27,12 +27,71 @@
       color: #1e293b;
     }
 
+    /* Top Offer Banner */
+    .top-offer {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      text-align: center;
+      padding: 16px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-offer::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -10%;
+      width: 200px;
+      height: 200px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .top-offer::after {
+      content: '';
+      position: absolute;
+      bottom: -50%;
+      right: -10%;
+      width: 200px;
+      height: 200px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .top-offer h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .top-offer p {
+      font-size: 14px;
+      opacity: 0.95;
+      position: relative;
+      z-index: 1;
+    }
+
+    .top-offer .offer-highlight {
+      background: rgba(255,255,255,0.2);
+      display: inline-block;
+      padding: 4px 16px;
+      border-radius: 40px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
     /* Header */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 20px 10%;
+      padding: 18px 10%;
       background: white;
       box-shadow: 0 2px 15px rgba(0,0,0,0.05);
       position: sticky;
@@ -67,10 +126,10 @@
       box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
     }
 
-    /* Hero Section - No Search */
+    /* Hero Section */
     .hero {
       text-align: center;
-      padding: 100px 20px;
+      padding: 80px 20px;
       background: linear-gradient(135deg, #2563eb, #10b981);
       color: white;
       position: relative;
@@ -113,19 +172,6 @@
       font-size: 18px;
       margin-bottom: 40px;
       opacity: 0.95;
-      position: relative;
-      z-index: 1;
-    }
-
-    .offer-badge {
-      display: inline-block;
-      background: rgba(255,255,255,0.2);
-      backdrop-filter: blur(10px);
-      padding: 12px 28px;
-      border-radius: 60px;
-      margin-bottom: 30px;
-      font-weight: 600;
-      font-size: 16px;
       position: relative;
       z-index: 1;
     }
@@ -227,51 +273,6 @@
     .feature-card p {
       color: #64748b;
       font-size: 14px;
-    }
-
-    /* CTA Section */
-    .cta {
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      color: white;
-      padding: 80px 20px;
-      text-align: center;
-      border-radius: 40px;
-      margin: 40px 10% 60px;
-    }
-
-    .cta h2 {
-      font-size: 38px;
-      font-weight: 700;
-      margin-bottom: 15px;
-    }
-
-    .cta p {
-      font-size: 18px;
-      margin-bottom: 30px;
-      opacity: 0.9;
-    }
-
-    .cta-btn {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: white;
-      border: none;
-      padding: 14px 38px;
-      border-radius: 60px;
-      font-weight: 700;
-      font-size: 16px;
-      cursor: pointer;
-      transition: all 0.3s;
-    }
-
-    .cta-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
-    }
-
-    .offer-note {
-      margin-top: 25px;
-      font-size: 14px;
-      opacity: 0.8;
     }
 
     /* Footer */
@@ -389,14 +390,17 @@
       .hero h2 {
         font-size: 32px;
       }
+      .hero {
+        padding: 50px 20px;
+      }
       .section {
         padding: 50px 5%;
       }
-      .cta {
-        margin: 30px 5% 40px;
+      .top-offer h3 {
+        font-size: 16px;
       }
-      .cta h2 {
-        font-size: 28px;
+      .top-offer p {
+        font-size: 12px;
       }
       .toast {
         white-space: normal;
@@ -409,15 +413,26 @@
 
 <body>
 
+  <!-- Top Offer Banner - Moved to Top -->
+  <div class="top-offer">
+    <h3>🚀 Grow Your Business with InfyFind</h3>
+    <p>Join hundreds of businesses already registered</p>
+    <div class="offer-highlight">
+      ⭐ Register Now – Get 3 Year Premium Free
+    </div>
+    <p style="font-size: 12px; margin-top: 8px;">
+      अभी Register करेंगे तो 3 Years Premium Free Milega | जब InfyFind Live होगा, Profile Complete के लिए Call या Message किया जाएगा
+    </p>
+  </div>
+
   <!-- Header -->
   <header>
     <div class="logo">InfyFind</div>
     <button class="list-btn" id="openModalBtn">📌 List Your Business</button>
   </header>
 
-  <!-- Hero Section - No Search Box -->
+  <!-- Hero Section -->
   <section class="hero">
-    <div class="offer-badge">🎁 Exclusive Launch Offer</div>
     <h2>Find Everything Near You</h2>
     <p>India's fastest growing business listing & e-commerce platform</p>
     <button class="hero-btn" id="heroRegisterBtn">Register Your Business Now</button>
@@ -467,16 +482,6 @@
     </div>
   </section>
 
-  <!-- CTA Section -->
-  <section class="cta">
-    <h2>Grow Your Business with InfyFind</h2>
-    <p>Join hundreds of businesses already registered</p>
-    <button class="cta-btn" id="ctaRegisterBtn">Register Now – Get 3 Year Premium Free</button>
-    <div class="offer-note">
-      ⭐ अभी Register करेंगे तो 3 Years Premium Free Milega | जब InfyFind Live होगा, Profile Complete के लिए Call या Message किया जाएगा
-    </div>
-  </section>
-
   <!-- Footer -->
   <footer>
     <p>© 2026 InfyFind | Powered by InfyRise Tech | All Rights Reserved</p>
@@ -515,7 +520,6 @@
     const modal = document.getElementById('registerModal');
     const openModalBtn = document.getElementById('openModalBtn');
     const heroRegisterBtn = document.getElementById('heroRegisterBtn');
-    const ctaRegisterBtn = document.getElementById('ctaRegisterBtn');
     const closeModalBtn = document.getElementById('closeModalBtn');
     const submitBtn = document.getElementById('submitRegistration');
 
@@ -534,7 +538,6 @@
 
     openModalBtn.onclick = openModal;
     if(heroRegisterBtn) heroRegisterBtn.onclick = openModal;
-    if(ctaRegisterBtn) ctaRegisterBtn.onclick = openModal;
 
     closeModalBtn.onclick = () => {
       modal.style.display = 'none';
