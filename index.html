@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfyFind - Find Local Businesses</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Find local businesses, services and shop online near you with InfyFind. Register your business now and get 3 Years Premium Free when we launch.">
+  <meta name="keywords" content="business listing, infyfind, local business, find services, list your business">
+  <meta name="author" content="InfyRise Tech">
+  <meta name="robots" content="index, follow">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f9fafb;
+      color: #1e293b;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 10%;
+      background: white;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .list-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .list-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+    }
+
+    /* Hero Section - No Search */
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 300px;
+      height: 300px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 250px;
+      height: 250px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero h2 {
+      font-size: 52px;
+      margin-bottom: 20px;
+      font-weight: 800;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 40px;
+      opacity: 0.95;
+      position: relative;
+      z-index: 1;
+    }
+
+    .offer-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      padding: 12px 28px;
+      border-radius: 60px;
+      margin-bottom: 30px;
+      font-weight: 600;
+      font-size: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-btn {
+      background: white;
+      color: #2563eb;
+      border: none;
+      padding: 16px 42px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    }
+
+    /* Sections */
+    .section {
+      padding: 80px 10%;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 15px;
+    }
+
+    .section-sub {
+      color: #64748b;
+      margin-bottom: 40px;
+      font-size: 18px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 28px 20px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(37, 99, 235, 0.15);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 32px 24px;
+      border-radius: 24px;
+      text-align: center;
+      transition: 0.3s;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+      border: 1px solid #eef2ff;
+    }
+
+    .feature-card:hover {
+      border-color: #10b981;
+    }
+
+    .feature-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #1e293b;
+    }
+
+    .feature-card p {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    /* CTA Section */
+    .cta {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+      border-radius: 40px;
+      margin: 40px 10% 60px;
+    }
+
+    .cta h2 {
+      font-size: 38px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+
+    .cta-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      border: none;
+      padding: 14px 38px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+    }
+
+    .offer-note {
+      margin-top: 25px;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 32px;
+      font-size: 14px;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 32px;
+      max-width: 500px;
+      width: 90%;
+      padding: 40px;
+      text-align: center;
+      animation: modalIn 0.3s ease;
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-content h3 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    .modal-content p {
+      color: #475569;
+      margin-bottom: 24px;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 60px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .modal-input:focus {
+      outline: none;
+      border-color: #10b981;
+    }
+
+    .modal-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 14px;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .close-modal {
+      margin-top: 16px;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2937;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 60px;
+      font-size: 14px;
+      z-index: 1100;
+      display: none;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 5%;
+      }
+      .hero h2 {
+        font-size: 32px;
+      }
+      .section {
+        padding: 50px 5%;
+      }
+      .cta {
+        margin: 30px 5% 40px;
+      }
+      .cta h2 {
+        font-size: 28px;
+      }
+      .toast {
+        white-space: normal;
+        text-align: center;
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">InfyFind</div>
+    <button class="list-btn" id="openModalBtn">📌 List Your Business</button>
+  </header>
+
+  <!-- Hero Section - No Search Box -->
+  <section class="hero">
+    <div class="offer-badge">🎁 Exclusive Launch Offer</div>
+    <h2>Find Everything Near You</h2>
+    <p>India's fastest growing business listing & e-commerce platform</p>
+    <button class="hero-btn" id="heroRegisterBtn">Register Your Business Now</button>
+  </section>
+
+  <!-- Categories -->
+  <section class="section">
+    <h2>Popular Categories</h2>
+    <p class="section-sub">Discover businesses across top categories</p>
+    <div class="categories">
+      <div class="card">🏨 Hotels & Resorts</div>
+      <div class="card">🍽 Restaurants & Cafes</div>
+      <div class="card">🛠 Home Services</div>
+      <div class="card">🛒 Shopping & Retail</div>
+      <div class="card">🏥 Hospitals & Clinics</div>
+      <div class="card">🎓 Education & Training</div>
+      <div class="card">🚗 Automobile</div>
+      <div class="card">📦 E-commerce Sellers</div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section">
+    <h2>Why Choose InfyFind</h2>
+    <p class="section-sub">We help businesses grow and customers find the best</p>
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon">✅</div>
+        <h3>Verified Listings</h3>
+        <p>Authentic & trusted businesses only</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Fast & Easy</h3>
+        <p>Find what you need in seconds</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📍</div>
+        <h3>Nearby Results</h3>
+        <p>Discover businesses around you</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>Reviews & Ratings</h3>
+        <p>Make informed decisions</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <h2>Grow Your Business with InfyFind</h2>
+    <p>Join hundreds of businesses already registered</p>
+    <button class="cta-btn" id="ctaRegisterBtn">Register Now – Get 3 Year Premium Free</button>
+    <div class="offer-note">
+      ⭐ अभी Register करेंगे तो 3 Years Premium Free Milega | जब InfyFind Live होगा, Profile Complete के लिए Call या Message किया जाएगा
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 InfyFind | Powered by InfyRise Tech | All Rights Reserved</p>
+  </footer>
+
+  <!-- Modal Form -->
+  <div id="registerModal" class="modal">
+    <div class="modal-content">
+      <h3>📋 Register Your Business</h3>
+      <p><strong>3 Years Premium Listing FREE</strong> when InfyFind launches</p>
+      <input type="text" id="modalBusinessName" class="modal-input" placeholder="Business Name *">
+      <input type="text" id="modalOwnerName" class="modal-input" placeholder="Owner Name *">
+      <input type="email" id="modalEmail" class="modal-input" placeholder="Email Address *">
+      <input type="tel" id="modalPhone" class="modal-input" placeholder="Mobile Number *">
+      <input type="text" id="modalCity" class="modal-input" placeholder="City *">
+      <select id="modalCategory" class="modal-input">
+        <option value="">Select Category</option>
+        <option>Restaurant & Cafe</option>
+        <option>Retail & Shopping</option>
+        <option>Healthcare & Fitness</option>
+        <option>Education & Training</option>
+        <option>Real Estate</option>
+        <option>Automobile</option>
+        <option>Travel & Hospitality</option>
+        <option>E-commerce Seller</option>
+        <option>Other Services</option>
+      </select>
+      <button class="modal-btn" id="submitRegistration">✅ Register & Get 3 Year Premium Free</button>
+      <button class="close-modal" id="closeModalBtn">Close</button>
+    </div>
+  </div>
+
+  <div id="toastMsg" class="toast"></div>
+
+  <script>
+    const modal = document.getElementById('registerModal');
+    const openModalBtn = document.getElementById('openModalBtn');
+    const heroRegisterBtn = document.getElementById('heroRegisterBtn');
+    const ctaRegisterBtn = document.getElementById('ctaRegisterBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const submitBtn = document.getElementById('submitRegistration');
+
+    function showToast(message) {
+      const toast = document.getElementById('toastMsg');
+      toast.innerText = message;
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 4500);
+    }
+
+    function openModal() {
+      modal.style.display = 'flex';
+    }
+
+    openModalBtn.onclick = openModal;
+    if(heroRegisterBtn) heroRegisterBtn.onclick = openModal;
+    if(ctaRegisterBtn) ctaRegisterBtn.onclick = openModal;
+
+    closeModalBtn.onclick = () => {
+      modal.style.display = 'none';
+    };
+
+    window.onclick = (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    };
+
+    submitBtn.onclick = () => {
+      const businessName = document.getElementById('modalBusinessName').value.trim();
+      const ownerName = document.getElementById('modalOwnerName').value.trim();
+      const email = document.getElementById('modalEmail').value.trim();
+      const phone = document.getElementById('modalPhone').value.trim();
+      const city = document.getElementById('modalCity').value.trim();
+      const category = document.getElementById('modalCategory').value;
+
+      if(!businessName || !ownerName || !email || !phone || !city || !category) {
+        showToast("⚠️ Please fill all fields");
+        return;
+      }
+
+      const registration = { businessName, ownerName, email, phone, city, category, registeredAt: new Date().toISOString() };
+      let allRegistrations = localStorage.getItem('infyfind_registrations');
+      allRegistrations = allRegistrations ? JSON.parse(allRegistrations) : [];
+      allRegistrations.push(registration);
+      localStorage.setItem('infyfind_registrations', JSON.stringify(allRegistrations));
+
+      document.getElementById('modalBusinessName').value = '';
+      document.getElementById('modalOwnerName').value = '';
+      document.getElementById('modalEmail').value = '';
+      document.getElementById('modalPhone').value = '';
+      document.getElementById('modalCity').value = '';
+      document.getElementById('modalCategory').value = '';
+
+      modal.style.display = 'none';
+      showToast("✅ Registration Successful! When InfyFind goes LIVE, you'll receive a call or message to complete your profile. 3 Years Premium FREE Confirmed. Powered by InfyRise Tech.");
+    };
+  </script>
+</body>
+</html>
